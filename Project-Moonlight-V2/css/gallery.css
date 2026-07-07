@@ -1,0 +1,234 @@
+/* ===========================================================
+   PROJECT MOONLIGHT
+   GALLERY
+=========================================================== */
+
+/* ========================= */
+/* MEMORY INTRO */
+/* ========================= */
+
+#memoryIntro {
+
+    background: #03030A;
+
+    padding: 30px;
+
+}
+
+#memoryIntro h1 {
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: clamp(2.2rem, 7vw, 3.6rem);
+
+    margin-bottom: 20px;
+
+}
+
+#memoryIntro p {
+
+    max-width: 650px;
+
+    font-size: 1.1rem;
+
+    line-height: 1.8;
+
+    color: #d8d8d8;
+
+    margin-bottom: 35px;
+
+}
+
+#beginJourney {
+
+    padding: 16px 36px;
+
+    border: none;
+
+    border-radius: 999px;
+
+    background: white;
+
+    color: black;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+/* ========================= */
+/* GALLERY */
+/* ========================= */
+
+#galleryScene {
+
+    background: #03030A;
+
+    padding: 20px;
+
+    overflow-y: auto;
+
+}
+
+/* ========================= */
+
+.gallery-card {
+
+    width: min(95%, 430px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    background: rgba(255, 255, 255, .03);
+
+    border: 1px solid rgba(255, 255, 255, .06);
+
+    border-radius: 25px;
+
+    padding: 22px;
+
+    margin: 25px auto;
+
+}
+
+/* ========================= */
+
+#galleryImage {
+
+    width: 100%;
+
+    aspect-ratio: 3/4;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+
+}
+
+/* ========================= */
+
+#galleryTitle {
+
+    margin-top: 22px;
+
+    text-align: center;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: clamp(2rem, 6vw, 2.6rem);
+
+}
+
+/* ========================= */
+
+#galleryCaption {
+
+    margin-top: 18px;
+
+    color: #d8d8d8;
+
+    text-align: center;
+
+    line-height: 1.8;
+
+    font-size: 1rem;
+
+}
+
+/* ========================= */
+
+.galleryButtons {
+
+    width: 100%;
+
+    display: flex;
+
+    gap: 15px;
+
+    margin-top: 28px;
+
+}
+
+.galleryButtons button {
+
+    flex: 1;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 999px;
+
+    background: white;
+
+    color: black;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+.galleryButtons button:hover {
+
+    transform: translateY(-3px);
+
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media(max-width:768px) {
+
+    .gallery-card {
+
+        width: 100%;
+
+        padding: 18px;
+
+        margin: 10px auto 40px;
+
+    }
+
+    #galleryImage {
+
+        aspect-ratio: 4/5;
+
+    }
+
+    #galleryTitle {
+
+        font-size: 2.2rem;
+
+    }
+
+    #galleryCaption {
+
+        font-size: .98rem;
+
+        line-height: 1.7;
+
+    }
+
+    .galleryButtons {
+
+        flex-direction: column;
+
+        gap: 12px;
+
+    }
+
+    .galleryButtons button {
+
+        width: 100%;
+
+    }
+
+}

@@ -1,0 +1,359 @@
+/* ==========================================================
+   PROJECT MOONLIGHT
+   RAIN SCENE
+========================================================== */
+
+#rainScene {
+
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        linear-gradient(180deg,
+            #04070d 0%,
+            #0b1220 45%,
+            #111827 100%);
+
+    overflow: hidden;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 1.2s ease;
+
+    z-index: 60;
+}
+
+#rainScene.active {
+
+    opacity: 1;
+    visibility: visible;
+
+}
+
+/* =============================== */
+
+#rainCanvas {
+
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 1;
+
+    pointer-events: none;
+
+}
+
+/* =============================== */
+
+#cloudLayer {
+
+    position: absolute;
+    inset: 0;
+
+    background:
+
+        radial-gradient(circle at 20% 20%,
+            rgba(255, 255, 255, .08),
+            transparent 35%),
+
+        radial-gradient(circle at 75% 10%,
+            rgba(255, 255, 255, .06),
+            transparent 30%),
+
+        radial-gradient(circle at 50% 45%,
+            rgba(255, 255, 255, .05),
+            transparent 45%);
+
+    filter: blur(70px);
+
+    animation: cloudMove 18s ease-in-out infinite;
+
+    z-index: 2;
+
+}
+
+/* =============================== */
+
+#fogLayer {
+
+    position: absolute;
+
+    left: -20%;
+
+    bottom: 0;
+
+    width: 140%;
+
+    height: 220px;
+
+    background:
+        linear-gradient(to top,
+            rgba(255, 255, 255, .10),
+            transparent);
+
+    filter: blur(35px);
+
+    animation: fogMove 18s linear infinite;
+
+    z-index: 3;
+
+}
+
+/* =============================== */
+
+#hiddenMoon {
+
+    position: absolute;
+
+    right: 8%;
+
+    top: 9%;
+
+    width: 170px;
+    height: 170px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            #fff,
+            #e8e8e8 65%,
+            #d8d8d8);
+
+    opacity: .08;
+
+    filter: blur(.2px);
+
+    animation: moonFloat 8s ease-in-out infinite;
+
+    z-index: 1;
+
+}
+
+/* =============================== */
+
+#lightning {
+
+    position: absolute;
+    inset: 0;
+
+    background: white;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    mix-blend-mode: screen;
+
+    z-index: 40;
+
+}
+
+/* =============================== */
+
+.rainContent {
+
+    position: relative;
+
+    z-index: 20;
+
+    width: min(900px, 92vw);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 25px;
+
+}
+
+/* =============================== */
+
+#rainQuote {
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: clamp(1.6rem, 5vw, 3rem);
+
+    line-height: 1.8;
+
+    color: white;
+
+    white-space: pre-line;
+
+    max-width: 700px;
+
+    opacity: 0;
+
+    transform: translateY(35px);
+
+    transition: 1s;
+
+}
+
+#rainQuote.show {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+/* =============================== */
+
+#rainContinue {
+
+    margin-top: 60px;
+
+    padding: 18px 45px;
+
+    border: none;
+
+    border-radius: 999px;
+
+    background: white;
+
+    color: black;
+
+    font-size: 1rem;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transform: translateY(25px);
+
+    transition: .5s;
+}
+
+#rainContinue.show {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+    transform: translateY(0);
+
+}
+
+#rainContinue:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 0 20px rgba(255, 255, 255, .35);
+
+}
+
+/* =============================== */
+/* MOBILE */
+/* =============================== */
+
+@media(max-width:768px) {
+
+    .rainContent {
+
+        width: 94%;
+
+        padding: 15px;
+
+    }
+
+    #rainQuote {
+
+        font-size: 1.55rem;
+
+        line-height: 1.65;
+
+    }
+
+    #hiddenMoon {
+
+        width: 120px;
+        height: 120px;
+
+        top: 40px;
+        right: 25px;
+
+    }
+
+    #rainContinue {
+
+        width: 100%;
+
+        margin-top: 35px;
+
+    }
+
+}
+
+/* =============================== */
+
+@keyframes cloudMove {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(-70px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+
+}
+
+@keyframes fogMove {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(-120px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+
+}
+
+@keyframes moonFloat {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+
+}

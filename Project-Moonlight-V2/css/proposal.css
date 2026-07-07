@@ -1,0 +1,141 @@
+/* ==========================================================
+   PROJECT MOONLIGHT
+   FOREVER BEGINS
+========================================================== */
+
+#proposalScene {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at center,
+            #1b2745 0%,
+            #090b15 70%,
+            #020305 100%);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: 2s ease;
+
+    z-index: 90;
+
+}
+
+#proposalScene.active {
+
+    opacity: 1;
+
+    visibility: visible;
+
+}
+
+/* ========================= */
+
+#proposalMoon {
+
+    position: absolute;
+
+    width: 180px;
+
+    height: 180px;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(circle,
+
+            #ffffff,
+
+            #f1f1f1);
+
+    box-shadow:
+
+        0 0 80px rgba(255, 255, 255, .45);
+
+    top: 90px;
+
+    transition: 6s ease;
+
+}
+
+/* ========================= */
+
+#proposalQuote {
+
+    position: relative;
+
+    z-index: 5;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 3rem;
+
+    line-height: 1.8;
+
+    text-align: center;
+
+    white-space: pre-line;
+
+    opacity: 0;
+
+    transform: translateY(30px);
+
+    transition: 1.5s;
+
+}
+
+#proposalQuote.show {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+/* ========================= */
+
+#proposalYes {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition: .5s;
+}
+
+#proposalYes.show {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+}
+
+#proposalYes:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+
+        0 0 30px rgba(255, 255, 255, .35);
+
+}

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>🌙 Happy Birthday, Papa 🖤</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/gallery.css">
+    <link rel="stylesheet" href="css/letter.css">
+    <link rel="stylesheet" href="css/rain.css">
+    <link rel="stylesheet" href="css/ending.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Cormorant+Garamond:wght@400;700&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Background -->
+
+    <canvas id="stars"></canvas>
+
+    <div id="nebula"></div>
+
+    <div id="overlay"></div>
+
+    <!-- INTRO -->
+
+    <section id="intro">
+
+        <div class="moon-wrapper">
+
+            <div class="moon-glow"></div>
+
+            <img id="moon" src="assets/images/moon.png" alt="Moon">
+
+        </div>
+
+        <div class="intro-text">
+
+            <p class="line">Every star has a story...</p>
+
+            <p class="line">Every moon has witnessed love...</p>
+
+            <p class="line">Tonight...</p>
+
+            <p class="line">I want to tell you ours.</p>
+
+        </div>
+
+        <button id="touchMoon">
+
+            Touch The Moon 🌙
+
+        </button>
+
+    </section>
+
+    <!-- Birthday -->
+
+    <section id="birthday" class="hidden">
+
+        <h1>Happy Birthday</h1>
+
+        <h2 id="nickname"></h2>
+
+    </section>
+
+    <!-- Memory Intro -->
+
+    <section id="memoryIntro" class="hidden">
+
+        <h1>
+
+            Every memory with you...
+
+        </h1>
+
+        <p>
+
+            became my favourite place.
+
+        </p>
+
+        <button id="beginJourney">
+
+            ✨ Begin Our Journey
+
+        </button>
+
+    </section>
+
+    <!-- Gallery -->
+
+    <section id="galleryScene" class="hidden">
+
+        <div class="gallery-card">
+
+            <img id="galleryImage" src="assets/gallery/1.jpeg">
+
+            <h2 id="galleryTitle"></h2>
+
+            <p id="galleryCaption"></p>
+
+            <div class="galleryButtons">
+
+                <button id="previousMemory">
+
+                    ⬅ Previous
+
+                </button>
+
+                <button id="nextMemory">
+
+                    Next ➜
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- LETTER INTRO -->
+
+    <section id="letterIntro" class="hidden">
+
+        <h1>
+
+            Some stories...
+
+        </h1>
+
+        <h2>
+
+            are too beautiful
+
+            to be remembered
+
+            only through pictures...
+
+        </h2>
+
+        <div id="envelope">
+            ✉
+        </div>
+
+        <div id="waxSeal">
+            🖤
+        </div>
+
+        <p>
+
+            I wrote something for you...
+
+        </p>
+
+        <button id="openLetter">
+
+            🖤 Open Letter
+
+        </button>
+
+    </section>
+
+    <!-- LETTER -->
+
+    <section id="letterScene" class="hidden">
+
+        <div class="paper">
+
+            <h1>
+
+                For You 🖤
+
+            </h1>
+
+            <div id="letterText">
+
+            </div>
+
+            <button id="continueAfterLetter">
+
+                Continue ➜
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <section id="rainScene" class="hidden">
+
+        <canvas id="rainCanvas"></canvas>
+
+        <div id="cloudLayer"></div>
+
+        <div id="fogLayer"></div>
+
+        <div id="hiddenMoon"></div>
+
+        <div id="lightning"></div>
+
+        <div class="rainContent">
+
+            <h1 id="rainQuote"></h1>
+
+            <button id="rainContinue">
+
+                Continue
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <section id="apologyScene" class="hidden">
+
+        <h1 id="apologyText"></h1>
+
+        <div id="listenContainer">
+
+            <div id="listenLine"></div>
+
+            <button id="continueApology">
+
+                🖤
+                <br>
+                I'm Listening...
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <section id="hopeScene" class="hidden">
+
+        <div id="hopeStars"></div>
+
+        <div id="hopeMoon"></div>
+
+        <h1 id="hopeQuote"></h1>
+
+        <button id="hopeContinue">
+
+            Continue
+
+        </button>
+
+    </section>
+
+    <section id="proposalScene" class="hidden">
+
+        <div id="proposalMoon"></div>
+
+        <h1 id="proposalQuote"></h1>
+
+        <button id="proposalYes">
+
+            💍 Yes
+
+        </button>
+
+    </section>
+
+    <section id="endingScene" class="hidden">
+
+        <div id="endingMoon"></div>
+
+        <canvas id="starCanvas"></canvas>
+        <h1 id="endingText">
+            D 🖤 A
+        </h1>
+
+        <h2 id="endingSubtitle">
+            Forever Begins...
+        </h2>
+
+        <h3 id="endingFinal">
+            ❤️ Happy Birthday, Papa ❤️
+        </h3>
+
+        <div class="fadeBlack"></div>
+
+    </section>
+
+    <audio id="bgMusic" loop>
+
+        <source src="assets/music/kanne-kanmaniye.mp3" type="audio/mpeg">
+
+    </audio>
+
+    <script src="js/stars.js"></script>
+
+    <script src="js/gallery.js"></script>
+    <script src="js/letter.js"></script>
+
+    <script src="js/rain.js"></script>
+    <script src="js/apology.js"></script>
+    <!-- <script src="js/timeline.js"></script> -->
+    <!-- <script src="js/sceneManager.js"></script>  -->
+
+    <script src="js/hope.js"></script>
+    <script src="js/proposal.js"></script>
+    <script src="js/ending.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
