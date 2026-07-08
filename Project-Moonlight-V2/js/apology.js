@@ -1,17 +1,17 @@
 /* ==========================================================
    PROJECT MOONLIGHT
-   APOLOGY REMASTERED
+   APOLOGY SCENE
 ========================================================== */
+
+let apology = "";
+let apologyIndex = 0;
+let apologyTimer = null;
 
 const apologyScene = document.getElementById("apologyScene");
 const apologyText = document.getElementById("apologyText");
 const continueApology = document.getElementById("continueApology");
 
-/* ==========================================
-   LOAD APOLOGY
-========================================== */
-
-let paragraphs = [];
+/* ========================================== */
 
 async function loadApology() {
 
@@ -19,107 +19,107 @@ async function loadApology() {
 
         const response = await fetch("assets/apology/apology.txt");
 
-        if (!response.ok) throw new Error();
+        if (!response.ok) {
 
-        const text = await response.text();
+            throw new Error("Unable to load apology.");
 
-        paragraphs = text
-            .split(/\n\s*\n/)
-            .map(p => p.trim())
-            .filter(p => p.length > 0);
+        }
+
+        apology = await response.text();
 
     }
 
     catch {
 
-        paragraphs = [
-
-            "Papa...",
-
-            "I know I haven't been the easiest person lately.",
-
-            "Sometimes my actions hurt you even though my heart never wanted to.",
-
-            "I never stopped loving you... I only forgot how to show it properly.",
-
-            "Thank you for staying beside me even when I made things difficult.",
-
-            "If you'll allow me... I'd like to start again."
-
-        ];
+        apology = "I'm sorry...";
 
     }
 
 }
 
-/* ==========================================
-   START
-========================================== */
+/* ========================================== */
 
 async function startApologyScene() {
 
     await loadApology();
 
     apologyScene.classList.remove("hidden");
-    apologyScene.classList.add("active");
 
-    apologyText.innerHTML = "";
+    apologyScene.style.opacity = "0";
 
-    continueApology.style.display = "none";
+    requestAnimationFrame(() => {
 
-    showParagraph(0);
+        apologyScene.style.transition = "opacity .8s ease";
+
+        apologyScene.style.opacity = "1";
+
+    });
+
+    apologyText.textContent = "";
+
+    apologyIndex = 0;
+
+    apologyText.scrollTop = 0;
+
+    continueApology.classList.remove("show");
+
+    startApologyTyping();
 
 }
 
-/* ==========================================
-   PARAGRAPH ANIMATION
-========================================== */
+/* ========================================== */
 
-function showParagraph(index) {
+function startApologyTyping() {
 
-    if (index >= paragraphs.length) {
+    if (apologyTimer) {
 
-        setTimeout(() => {
+        clearTimeout(apologyTimer);
 
-            continueApology.style.display = "block";
+    }
 
-        }, 800);
+    typeNextApologyCharacter();
+
+}
+
+/* ========================================== */
+
+function typeNextApologyCharacter() {
+
+    if (apologyIndex >= apology.length) {
+
+        continueApology.classList.add("show");
 
         return;
 
     }
 
-    const p = document.createElement("div");
+    apologyText.textContent += apology.substr(apologyIndex, 3);
 
-    p.className = "apologyParagraph";
+    apologyIndex += 3;
 
-    p.textContent = paragraphs[index];
-
-    apologyText.appendChild(p);
-
-    requestAnimationFrame(() => {
-
-        p.classList.add("show");
-
-    });
-
-    apologyText.scrollTop = apologyText.scrollHeight;
-
-
-
-    const delay = Math.max(500, paragraphs[index].length * 20);
-
-    setTimeout(() => {
-
-        showParagraph(index + 1);
-
-    }, delay);
+    apologyTimer = setTimeout(typeNextApologyCharacter, 10);
 
 }
 
-/* ==========================================
-   CONTINUE
-========================================== */
+/* ========================================== */
+
+apologyText.addEventListener("click", () => {
+
+    if (apologyIndex < apology.length) {
+
+        clearTimeout(apologyTimer);
+
+        apologyText.textContent = apology;
+
+        apologyIndex = apology.length;
+
+        continueApology.classList.add("show");
+
+    }
+
+});
+
+/* ========================================== */
 
 continueApology.addEventListener("click", () => {
 
@@ -129,12 +129,13 @@ continueApology.addEventListener("click", () => {
 
     setTimeout(() => {
 
-        apologyScene.classList.remove("active");
         apologyScene.classList.add("hidden");
 
         apologyScene.style.opacity = "1";
 
         continueApology.disabled = false;
+
+        continueApology.classList.remove("show");
 
         if (typeof startHopeScene === "function") {
 

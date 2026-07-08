@@ -1,204 +1,52 @@
 /* ==========================================================
-   PROJECT MOONLIGHT
-   APOLOGY SCENE
-   Version 5.0
+   APOLOGY
 ========================================================== */
-
-/* ===============================
-   SCENE
-=============================== */
 
 #apologyScene {
 
-    position: fixed;
+    position: absolute;
+
     inset: 0;
 
     display: flex;
+
     justify-content: center;
+
     align-items: center;
 
-    background:
-        linear-gradient(to bottom,
-            #05070d 0%,
-            #0b1220 45%,
-            #111827 100%);
+    background: #03030A;
 
-    opacity: 0;
-    visibility: hidden;
-
-    transition: opacity 1s ease;
-
-    z-index: 70;
+    padding: 15px;
 
     overflow: hidden;
+
 }
 
-#apologyScene.active {
-
-    opacity: 1;
-    visibility: visible;
-}
-
-/* ===============================
-   BACKGROUND GLOW
-=============================== */
-
-#apologyScene::before {
-
-    content: "";
-
-    position: absolute;
-    inset: 0;
-
-    background:
-
-        radial-gradient(circle at 20% 20%,
-            rgba(255, 255, 255, .05),
-            transparent 35%),
-
-        radial-gradient(circle at 80% 10%,
-            rgba(255, 255, 255, .03),
-            transparent 30%),
-
-        radial-gradient(circle at 50% 100%,
-            rgba(255, 255, 255, .04),
-            transparent 45%);
-
-    pointer-events: none;
-}
-
-/* ===============================
-   PAPER
-=============================== */
+/* Reuse Letter Paper */
 
 .apologyPaper {
 
-    position: relative;
+    width: min(900px, 100%);
 
-    width: min(900px, 90vw);
-
-    max-height: 82vh;
-
-    overflow-y: auto;
-
-    padding: 55px;
-
-    border-radius: 28px;
-
-    background: rgba(255, 255, 255, .05);
-
-    backdrop-filter: blur(20px);
-
-    border: 1px solid rgba(255, 255, 255, .08);
-
-    box-shadow:
-
-        0 25px 70px rgba(0, 0, 0, .45),
-
-        0 0 50px rgba(255, 255, 255, .05);
-
-    scroll-behavior: smooth;
-}
-
-/* ===============================
-   SCROLLBAR
-=============================== */
-
-.apologyPaper::-webkit-scrollbar {
-
-    width: 8px;
+    height: min(92vh, 900px);
 
 }
-
-.apologyPaper::-webkit-scrollbar-thumb {
-
-    background: rgba(255, 255, 255, .20);
-
-    border-radius: 20px;
-
-}
-
-.apologyPaper::-webkit-scrollbar-track {
-
-    background: transparent;
-
-}
-
-/* ===============================
-   TITLE
-=============================== */
-
-.apologyTitle {
-
-    text-align: center;
-
-    font-size: 3.2rem;
-
-    font-family: "Dancing Script", cursive;
-
-    margin-bottom: 45px;
-
-    color: white;
-
-    text-shadow:
-
-        0 0 25px rgba(255, 255, 255, .15);
-
-}
-
-/* ===============================
-   LETTER
-=============================== */
 
 #apologyText {
 
-    color: #f3f3f3;
+    white-space: pre-wrap;
 
     font-family: "Cormorant Garamond", serif;
 
-    font-size: 1.45rem;
+    font-size: 1.2rem;
 
-    line-height: 2.15;
+    line-height: 2;
 
-    text-align: left;
+    overflow-y: auto;
 
-    white-space: pre-wrap;
-
-    min-height: 320px;
+    height: 65vh;
 
 }
-
-/* ===============================
-   PARAGRAPH
-=============================== */
-
-.apologyParagraph {
-
-    margin-bottom: 30px;
-
-    opacity: 0;
-
-    transform: translateY(25px);
-
-    transition:
-
-        opacity .8s ease,
-
-        transform .8s ease;
-
-}
-
-.apologyParagraph.show {
-
-    opacity: 1;
-
-    transform: translateY(0);
-
-}
-
-/* ===============================
-   BUTTON
-=============================== */
 
 #continueApology {
 
@@ -210,21 +58,22 @@
 
     pointer-events: none;
 
-    margin: 45px auto 0;
+    margin: 35px auto 10px;
 
-    padding: 16px 40px;
+    padding: 16px 38px;
 
     border: none;
 
     border-radius: 999px;
 
-    background: white;
+    background: #111;
 
-    color: black;
+    color: white;
 
     cursor: pointer;
 
     transition: .4s;
+
 }
 
 #continueApology.show {
@@ -237,41 +86,25 @@
 
 }
 
-#continueApology:hover {
-
-    transform: translateY(-3px);
-
-    box-shadow:
-
-        0 0 25px rgba(255, 255, 255, .35);
-
-}
-
-/* ===============================
-   MOBILE
-=============================== */
-
 @media(max-width:768px) {
 
     .apologyPaper {
 
-        width: 94vw;
-
-        padding: 30px;
-
-    }
-
-    .apologyTitle {
-
-        font-size: 2.3rem;
+        height: 94vh;
 
     }
 
     #apologyText {
 
-        font-size: 1.2rem;
+        font-size: 1.05rem;
 
         line-height: 1.9;
+
+    }
+
+    #continueApology {
+
+        width: 100%;
 
     }
 

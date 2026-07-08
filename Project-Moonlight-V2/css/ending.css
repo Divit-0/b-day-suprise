@@ -9,9 +9,9 @@
     inset: 0;
 
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
 
     background: #03030A;
 
@@ -23,6 +23,9 @@
     transition: opacity 1.5s ease;
 
     z-index: 100;
+
+    padding-top: 40px;
+
 }
 
 #endingScene.active {
@@ -50,31 +53,30 @@
 
 #endingMoon {
 
-    position: absolute;
+    position: relative;
 
-    top: 8%;
-
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    width: 220px;
-    height: 220px;
+    width: 180px;
+    height: 180px;
 
     border-radius: 50%;
 
-    background: radial-gradient(circle, #ffffff, #ececec 65%, #d6d6d6);
+    background:
+        radial-gradient(circle, #ffffff, #ececec 65%, #d6d6d6);
 
-    box-shadow: 0 0 80px rgba(255, 255, 255, .25);
+    box-shadow:
+        0 0 70px rgba(255, 255, 255, .25);
 
     z-index: 2;
 
     transition: transform 8s ease;
+
+    flex-shrink: 0;
+
 }
 
 #endingMoon.zoom {
 
-    transform: translateX(-50%) scale(2.4);
+    transform: scale(1.7);
 
 }
 
@@ -86,13 +88,15 @@
 
     z-index: 5;
 
-    margin-top: 260px;
+    margin-top: 45px;
 
     font-family: "Cormorant Garamond", serif;
 
-    font-size: 4rem;
+    font-size: clamp(2.5rem, 7vw, 4rem);
 
-    letter-spacing: 10px;
+    letter-spacing: 8px;
+
+    text-align: center;
 
     opacity: 0;
 
@@ -114,13 +118,15 @@
 
     z-index: 5;
 
-    margin-top: 25px;
+    margin-top: 18px;
 
     font-family: "Dancing Script", cursive;
 
-    font-size: 2rem;
+    font-size: clamp(1.5rem, 4vw, 2rem);
 
-    color: #eeeeee;
+    text-align: center;
+
+    color: #eee;
 
     opacity: 0;
 
@@ -131,6 +137,40 @@
 #endingSubtitle.show {
 
     opacity: 1;
+
+}
+
+/* ========================= */
+
+#endingFinal {
+
+    position: relative;
+
+    z-index: 5;
+
+    margin-top: 18px;
+
+    font-family: "Dancing Script", cursive;
+
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+
+    text-align: center;
+
+    color: #ffd8ef;
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    transition: 2s;
+
+}
+
+#endingFinal.show {
+
+    opacity: 1;
+
+    transform: translateY(0);
 
 }
 
@@ -157,90 +197,48 @@
 
 }
 
-/* ==========================================================
+/* =========================
    MOBILE
-========================================================== */
+========================= */
 
 @media(max-width:768px) {
 
+    #endingScene {
+
+        padding-top: 25px;
+
+    }
+
     #endingMoon {
 
-        width: 150px;
-        height: 150px;
-
-        top: 6%;
+        width: 120px;
+        height: 120px;
 
     }
 
     #endingMoon.zoom {
 
-        transform: translateX(-50%) scale(2);
+        transform: scale(1.45);
 
     }
 
     #endingText {
 
-        margin-top: 230px;
+        margin-top: 30px;
 
-        font-size: 2.5rem;
-
-        letter-spacing: 5px;
+        letter-spacing: 4px;
 
     }
 
     #endingSubtitle {
 
-        margin-top: 25px;
-
-        font-size: 1.35rem;
-
         padding: 0 20px;
-
-        text-align: center;
 
     }
 
-}
-
-#endingFinal {
-
-    position: relative;
-
-    z-index: 5;
-
-    margin-top: 18px;
-
-    font-family: "Dancing Script", cursive;
-
-    font-size: 2.2rem;
-
-    color: #ffd8ef;
-
-    opacity: 0;
-
-    transform: translateY(20px);
-
-    transition: 2s ease;
-
-}
-
-#endingFinal.show {
-
-    opacity: 1;
-
-    transform: translateY(0);
-
-}
-
-@media(max-width:768px) {
-
     #endingFinal {
 
-        font-size: 1.6rem;
-
         padding: 0 20px;
-
-        text-align: center;
 
     }
 

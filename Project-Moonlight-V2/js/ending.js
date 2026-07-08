@@ -13,6 +13,7 @@
     const fadeBlack = document.querySelector(".fadeBlack");
     const endingFinal = document.getElementById("endingFinal");
 
+
     const starCanvas = document.getElementById("starCanvas");
 
     if (!starCanvas) {
